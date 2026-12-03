@@ -25,7 +25,7 @@ export default function Layout() {
 
   // Real-time notifications from the server (Socket.IO)
   useEffect(() => {
-    const socket = io(SOCKET_URL, { auth: { token: localStorage.getItem('cj_token') } });
+    const socket = io(SOCKET_URL || undefined, { auth: { token: localStorage.getItem('cj_token') } });
     socket.on('notification', (d) => toast(d.message, 'success'));
     return () => socket.disconnect();
   }, [toast]);
