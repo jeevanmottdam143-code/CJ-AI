@@ -1,12 +1,18 @@
-const http = require('http');
-const env = require('./config/env');
-const connectDB = require('./config/db');
-const app = require('./app');
-const initSockets = require('./sockets');
+const cors = require("cors");
 
-(async () => {
-  await connectDB();
-  const server = http.createServer(app);
-  app.set('io', initSockets(server));
-  server.listen(env.port, () => console.log(`CJ AI server running on port ${env.port}`));
-})();
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://cj-ai-2.onrender.com"
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-api-key"]
+}));
