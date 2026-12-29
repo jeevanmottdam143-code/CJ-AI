@@ -1,4 +1,7 @@
+const express = require("express");
 const cors = require("cors");
+
+const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
@@ -16,3 +19,5 @@ app.use(cors({
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "x-api-key"]
 }));
+
+app.use(express.json());
